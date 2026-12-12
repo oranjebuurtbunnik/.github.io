@@ -1,0 +1,1314 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Belangenvereniging De Oranjebuurt</title>
+<meta name="description" content="Belangenvereniging De Oranjebuurt e.o. in Bunnik: nieuws, agenda, lid worden, herinrichting, groen, AED en meer.">
+<meta property="og:title" content="Belangenvereniging De Oranjebuurt e.o.">
+<meta property="og:description" content="Voor en door de buurt: nieuws, agenda, lid worden, herinrichting, groen en de AED's in de Oranjebuurt in Bunnik.">
+<meta property="og:image" content="https://oranjebuurtbunnik.nl/img/logo-volledig.png">
+<meta property="og:locale" content="nl_NL">
+<link rel="icon" href="img/logo-kroon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&amp;display=swap">
+<style>
+/* VOICE: rustig en eerlijk, zoals het buurtbericht van de vereniging
+   IDEA: een buurtkrant op het scherm: kop met het logo, echte foto's met onderschrift, nieuws en agenda naast elkaar
+   PICTURE: de luchtfoto van de buurt in de sneeuw, met de naam van de fotograaf
+   COLOUR and TYPE: wit papier, inkt in het donkerblauw en oranje van het logo; Atkinson Hyperlegible, gemaakt om goed leesbaar te zijn
+   LAYOUT: lijnen in plaats van kaarten; op brede schermen kolommen, op de telefoon alles onder elkaar */
+:root {
+  --inkt: #1C2836;
+  --inkt-2: #4A5563;
+  --lijn: #D9DDE2;
+  --vlak: #F3F2EF;
+  --oranje: #E37530;
+  --oranje-tekst: #B0501A;
+  --oranje-licht: #FBEADD;
+  --font: "Atkinson Hyperlegible", "Segoe UI", system-ui, -apple-system, sans-serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: #fff; color: var(--inkt); font: 18px/1.6 var(--font); overflow-wrap: break-word; }
+img { max-width: 100%; height: auto; display: block; }
+h1, h2, h3 { margin: 0; font-weight: 700; line-height: 1.15; text-wrap: balance; }
+p { margin: 0; }
+a { color: var(--oranje-tekst); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+a:hover { text-decoration-thickness: 2px; }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--oranje); outline-offset: 2px; }
+main:focus { outline: none; }
+.wrap { max-width: 1160px; margin: 0 auto; padding: 0 20px; }
+.oranje { color: inherit; }
+.stapel { display: flex; flex-direction: column; gap: 32px; }
+
+/* Knoppen en links */
+.knop { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 10px 20px; border: 2px solid var(--oranje); border-radius: 4px; background: var(--oranje); color: var(--inkt); font: 700 17px/1.2 var(--font); text-decoration: none; cursor: pointer; }
+.knop:hover { border-color: var(--inkt); }
+.knop-rand { background: #fff; border-color: var(--inkt); }
+.knop-rand:hover { background: var(--vlak); }
+.knop-navy { background: var(--inkt); border-color: var(--inkt); color: #fff; }
+.knop-klein { min-height: 40px; padding: 6px 14px; font-size: 16px; }
+.knop[disabled] { opacity: .6; cursor: wait; }
+.pijllink { font-weight: 700; }
+.overslaan { position: absolute; left: 12px; top: -100px; z-index: 10; padding: 10px 16px; border: 0; border-radius: 4px; background: var(--inkt); color: #fff; font: 700 16px var(--font); }
+.overslaan:focus { top: 12px; }
+
+/* Kop van de site */
+.kop { border-bottom: 1px solid var(--lijn); }
+.kop-inhoud { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; padding-top: 12px; padding-bottom: 12px; }
+.merk { display: inline-flex; align-items: center; gap: 12px; color: var(--inkt); text-decoration: none; }
+.merk img { width: 58px; height: auto; }
+.merk-tekst { display: flex; flex-direction: column; line-height: 1.15; }
+.merk-klein { font-size: 14px; color: var(--inkt-2); }
+.merk-groot { font-size: 23px; font-weight: 700; }
+.menuknop { display: none; min-height: 44px; padding: 8px 16px; border: 2px solid var(--inkt); border-radius: 4px; background: #fff; color: var(--inkt); font: 700 16px var(--font); cursor: pointer; }
+.hoofdmenu ul { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 20px; list-style: none; margin: 0; padding: 0; }
+.hoofdmenu a:not(.knop) { padding: 6px 0; color: var(--inkt); font-size: 17px; font-weight: 700; text-decoration: none; }
+.hoofdmenu a:not(.knop):hover, .hoofdmenu a[aria-current="page"]:not(.knop) { text-decoration: underline; text-decoration-color: var(--oranje); text-decoration-thickness: 3px; text-underline-offset: 8px; }
+
+/* Home */
+.opening { padding: 44px 0 28px; }
+.opening .wrap { display: grid; grid-template-columns: minmax(0, 1fr) 220px; gap: 24px 56px; align-items: center; }
+.opening h1 { font-size: clamp(34px, 5vw, 54px); letter-spacing: -0.01em; }
+.lead { margin-top: 14px; max-width: 60ch; color: var(--inkt-2); font-size: 21px; }
+.knoppen { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
+.volgende { margin-top: 22px; max-width: 60ch; padding: 14px 18px; border-radius: 4px; background: var(--vlak); font-weight: 700; }
+.logo-groot { width: 220px; }
+.foto { margin: 0; }
+.foto img { width: 100%; border-radius: 4px; }
+.foto figcaption { margin-top: 8px; color: var(--inkt-2); font-size: 15px; }
+.foto-klein { max-width: 433px; }
+.foto-tekening img { border: 1px solid var(--lijn); }
+.kolom-kaarten { display: flex; flex-direction: column; gap: 24px; }
+.foto-boven { margin-bottom: 32px; }
+.sectie { padding: 44px 0; }
+.sectie + .sectie, .foto-band + .sectie { border-top: 1px solid var(--lijn); }
+.foto-band { padding-bottom: 44px; }
+.sectie h2, .sectie-titel { font-size: clamp(26px, 3.4vw, 34px); }
+.sectie-kop { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 16px; margin-bottom: 6px; }
+.kolommen { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 40px 56px; }
+.lid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 32px 56px; align-items: center; }
+.lid .foto img { aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 100%; }
+.lid-tekst { display: flex; flex-direction: column; gap: 14px; max-width: 56ch; }
+.prijs { font-size: 32px; font-weight: 700; }
+.onderwerpen-opzet { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 32px 56px; align-items: start; }
+.onderwerpen { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 32px; margin: 10px 0 0; padding: 0; list-style: none; }
+.onderwerpen li { padding: 14px 0; border-bottom: 1px solid var(--lijn); }
+.onderwerpen a { color: var(--inkt); font-size: 20px; font-weight: 700; text-decoration-color: var(--oranje); text-decoration-thickness: 2px; }
+.onderwerpen p { margin-top: 4px; color: var(--inkt-2); font-size: 16px; }
+.callout { display: flex; flex-direction: column; gap: 10px; padding: 24px; border-radius: 4px; background: var(--vlak); }
+.callout h2, .callout h3 { font-size: 24px; }
+.callout p { max-width: 70ch; }
+
+/* Berichten en agenda */
+.berichten { display: flex; flex-direction: column; }
+.bericht { display: flex; flex-direction: column; gap: 6px; padding: 18px 0; border-bottom: 1px solid var(--lijn); }
+.meer-knop { margin-top: 24px; }
+.meer-knop[hidden] { display: none; }
+.bericht-meta { display: flex; flex-wrap: wrap; gap: 2px 12px; font-size: 15px; }
+.bericht-onderwerp { color: var(--oranje-tekst); font-weight: 700; }
+.bericht-datum { color: var(--inkt-2); }
+.bericht h3 { font-size: 22px; }
+.bericht-tekst { color: var(--inkt-2); white-space: pre-line; }
+.bericht .pijllink { font-size: 16px; }
+.melding { padding: 14px 0; font-weight: 700; }
+.agenda { margin: 0; padding: 0; list-style: none; }
+.agenda li { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 16px; align-items: center; padding: 16px 0; border-bottom: 1px solid var(--lijn); }
+.agenda li > .agenda-toelichting:only-child, .agenda li > .melding:only-child { grid-column: 1 / -1; }
+.datumrond { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 64px; border: 2px solid var(--inkt); border-radius: 4px; line-height: 1; }
+.datumrond-dag { font-size: 26px; font-weight: 700; }
+.datumrond-maand { margin-top: 3px; font-size: 14px; }
+.agenda-tekst { display: flex; flex-direction: column; gap: 2px; }
+.agenda-titel { font-size: 20px; font-weight: 700; line-height: 1.25; }
+.agenda-info, .agenda-toelichting { font-size: 16px; }
+.agenda-info { color: var(--inkt-2); }
+
+/* Pagina's */
+.paginakop { padding: 44px 0 20px; }
+.paginakop .wrap { display: flex; flex-direction: column; gap: 12px; }
+.paginakop h1 { font-size: clamp(34px, 4.6vw, 50px); }
+.intro { max-width: 62ch; color: var(--inkt-2); font-size: 20px; }
+.sectie-laatst { padding: 20px 0 64px; }
+.artikel, .aanmeld-opzet { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 40px 56px; align-items: start; }
+.tekst { display: flex; flex-direction: column; gap: 14px; max-width: 68ch; }
+.tekst h2 { margin-top: 18px; font-size: 28px; }
+.tekst h2:first-child { margin-top: 0; }
+.tekst h3 { font-size: 22px; }
+.tekst ul:not(.doclijst), .tekst ol { display: flex; flex-direction: column; gap: 8px; margin: 0; padding-left: 24px; }
+.zijkant { display: flex; flex-direction: column; gap: 20px; }
+.kaart { display: flex; flex-direction: column; gap: 12px; padding: 24px; border-radius: 4px; background: var(--vlak); }
+.kaart h2 { font-size: 26px; }
+.kaart h3 { font-size: 21px; }
+.kaart ol, .kaart ul:not(.agenda) { display: flex; flex-direction: column; gap: 6px; margin: 0; padding-left: 22px; }
+.kaart .knop { align-self: flex-start; }
+.kaart-oranje { background: var(--oranje-licht); }
+.duo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.losse-kaarten { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
+.doclijst { display: flex; flex-direction: column; gap: 6px; margin: 0; padding: 0; list-style: none; }
+
+/* Aanmeldformulier */
+.formulier { display: flex; flex-direction: column; gap: 36px; max-width: 680px; }
+.formdeel { display: flex; flex-direction: column; gap: 16px; }
+.formkop { font-size: 26px; }
+.veld { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.veld > label, .label { font-size: 17px; font-weight: 700; }
+.optioneel { color: var(--inkt-2); font-size: 16px; font-weight: 400; }
+.hint { color: var(--inkt-2); font-size: 15px; }
+.formulier input[type="text"], .formulier input[type="email"], .formulier input[type="tel"] { width: 100%; min-height: 50px; padding: 10px 14px; border: 2px solid #6B7785; border-radius: 4px; background: #fff; color: var(--inkt); font: 18px/1.3 var(--font); }
+.formulier input::placeholder { color: #7D8794; }
+.formulier input:hover { border-color: var(--inkt); }
+.formulier input:focus-visible { outline: 3px solid var(--oranje); outline-offset: 1px; border-color: var(--inkt); }
+.formulier input:user-invalid { border-color: #B3261E; }
+.rij { display: flex; flex-wrap: wrap; gap: 16px; }
+.rij > .veld { flex: 1 1 220px; }
+.rij > .veld.smal { flex: 0 1 160px; }
+.keuzes { display: flex; flex-wrap: wrap; gap: 4px 28px; }
+.keuze { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; font-size: 18px; cursor: pointer; }
+.vast-jaar { display: inline-flex; align-items: center; min-height: 44px; font-size: 18px; }
+.keuze input, .vink input { width: 22px; height: 22px; margin: 0; accent-color: var(--oranje-tekst); cursor: pointer; }
+.keuze input:focus-visible, .vink input:focus-visible { outline: 3px solid var(--oranje); outline-offset: 2px; }
+.vink { display: flex; align-items: flex-start; gap: 12px; font-size: 17px; cursor: pointer; }
+.vink input { flex: 0 0 22px; margin-top: 3px; }
+.versturen { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
+.versturen .hint { flex: 1 1 260px; }
+.aanmeld-melding { margin: 0; padding: 14px 18px; border-radius: 4px; background: var(--vlak); font-weight: 700; }
+.aanmeld-melding:empty { padding: 0; background: none; }
+.vangnet { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+.bedankt { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
+.bedankt:focus { outline: none; }
+.bedankt h2 { font-size: clamp(30px, 4vw, 40px); }
+.bedankt p { max-width: 60ch; }
+
+/* Voettekst */
+.voet { padding: 44px 0 28px; background: var(--inkt); color: #fff; }
+.voet a { color: #fff; }
+.voet .wrap { display: flex; flex-direction: column; gap: 28px; }
+.voet-boven { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px 40px; }
+.voet-boven > div, .voet-menu { display: flex; flex-direction: column; gap: 8px; }
+.voet h2 { font-size: 20px; }
+.voet p { color: #D5DAE0; font-size: 16px; }
+.voet-menu ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 20px; margin: 0; padding: 0; list-style: none; font-size: 16px; }
+.voet-menu a { color: #D5DAE0; text-decoration: none; }
+.voet-menu a:hover, .voet-menu a[aria-current="page"] { color: #fff; text-decoration: underline; }
+.voet-klein { color: #B8C0C9 !important; font-size: 14px !important; }
+
+@media (min-width: 1001px) {
+  .kop-inhoud { flex-direction: column; align-items: flex-start; gap: 10px; }
+}
+@media (max-width: 1000px) {
+  .menuknop { display: inline-flex; align-items: center; }
+  .hoofdmenu { flex-basis: 100%; display: none; }
+  .hoofdmenu.open { display: block; }
+  .hoofdmenu ul { flex-direction: column; align-items: flex-start; gap: 0; padding: 4px 0 12px; }
+  .hoofdmenu a:not(.knop) { display: block; padding: 10px 0; font-size: 19px; }
+  .hoofdmenu .knop { margin-top: 8px; }
+}
+@media (max-width: 860px) {
+  .opening .wrap, .kolommen, .lid, .onderwerpen-opzet, .artikel, .aanmeld-opzet { grid-template-columns: minmax(0, 1fr); }
+  .logo-groot { display: none; }
+  .lid .foto img { aspect-ratio: 4 / 3; }
+}
+@media (max-width: 600px) {
+  body { font-size: 17px; }
+  .lead { font-size: 19px; }
+  .intro { font-size: 18px; }
+  .opening, .paginakop { padding-top: 28px; }
+  .sectie { padding: 32px 0; }
+  .foto-band { padding-bottom: 32px; }
+  .kop-inhoud { gap: 10px 12px; }
+  .merk img { width: 44px; }
+  .merk-groot { font-size: 19px; }
+  .menuknop { padding: 8px 12px; }
+  .duo, .onderwerpen, .voet-boven { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+</style>
+</head>
+<body>
+<button class="overslaan" type="button" id="naar-inhoud">Naar de inhoud</button>
+
+<header class="kop">
+  <div class="wrap kop-inhoud">
+    <a class="merk" href="#home">
+      <img src="img/logo-kroon.png" alt="" width="172" height="131">
+      <span class="merk-tekst"><span class="merk-klein">Belangenvereniging</span><span class="merk-groot">De Oranjebuurt e.o.</span></span>
+    </a>
+    <button class="menuknop" type="button" id="menuknop" aria-expanded="false" aria-controls="hoofdmenu">Menu</button>
+    <nav class="hoofdmenu" id="hoofdmenu" aria-label="Hoofdmenu">
+      <ul>
+        <li><a href="#nieuws">Nieuws</a></li>
+        <li><a href="#agenda">Agenda</a></li>
+        <li><a href="#herinrichting">Herinrichting</a></li>
+        <li><a href="#groen">Groen</a></li>
+        <li><a href="#duurzaam">Duurzaam</a></li>
+        <li><a href="#verkeer">Verkeer</a></li>
+        <li><a href="#aed">AED</a></li>
+        <li><a href="#bestuur">Bestuur en contact</a></li>
+        <li><a class="knop knop-klein" href="#lid-worden">Word lid</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="inhoud" tabindex="-1">
+
+<!-- ============ HOME ============ -->
+<div data-view="home">
+  <section class="opening">
+    <div class="wrap">
+      <div>
+        <h1>De Oranjebuurt in Bunnik</h1>
+        <p class="lead">Belangenvereniging De Oranjebuurt e.o. is er voor de bewoners van de buurt. We praten mee over de herinrichting, zorgen samen voor het groen en voor twee AED's, en organiseren activiteiten. Elke twee jaar is er in september een buurtfeest. Het laatste was in <span id="feest-laatste">2026</span>, het volgende is in <span id="feest-volgende">2028</span>.</p>
+        <div class="knoppen">
+          <a class="knop" href="#lid-worden">Word lid</a>
+          <a class="knop knop-rand" href="#agenda">Bekijk de agenda</a>
+        </div>
+        <p class="volgende" id="volgende" hidden></p>
+      </div>
+      <img class="logo-groot" src="img/logo-volledig.png" alt="Logo van Belangenvereniging De Oranjebuurt e.o." width="625" height="565">
+    </div>
+  </section>
+
+  <div class="foto-band">
+    <div class="wrap">
+      <figure class="foto">
+        <img src="img/luchtfoto.jpg" alt="Luchtfoto van de buurt in de sneeuw: rijen besneeuwde daken, een kerktoren en rechts de Kromme Rijn" width="1600" height="810">
+        <figcaption>De buurt van bovenaf, in de sneeuw. Foto: Maarten Wolf</figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <section class="sectie">
+    <div class="wrap kolommen">
+      <div>
+        <div class="sectie-kop"><h2>Nieuws</h2><a class="pijllink" href="#nieuws">Alle berichten</a></div>
+        <div class="berichten" id="berichten-home"></div>
+      </div>
+      <div>
+        <div class="sectie-kop"><h2>Agenda</h2><a class="pijllink" href="#agenda">Hele agenda</a></div>
+        <ul class="agenda" id="agenda-home"></ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="sectie">
+    <div class="wrap">
+      <div class="lid-tekst">
+        <h2>Lid worden</h2>
+        <p class="prijs">€12,50 per jaar</p>
+        <p>Met je lidmaatschap steun je de activiteiten, het groen in de buurt, de AED's en het werk voor de herinrichting.</p>
+        <p>Leden kunnen ook meedoen met het collectieve onderhoud van de cv-ketel.</p>
+        <div class="knoppen"><a class="knop" href="#lid-worden">Meld je aan</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sectie">
+    <div class="wrap onderwerpen-opzet">
+      <div>
+        <h2>Waar we mee bezig zijn</h2>
+        <ul class="onderwerpen">
+          <li><a href="#herinrichting">Herinrichting</a><p>De gemeente vervangt de riolering en richt de buurt opnieuw in. Een werkgroep praat mee namens de bewoners.</p></li>
+          <li><a href="#groen">Groen</a><p>Klusmiddagen op het Ireneplein en de buurttuin aan de Emmastraat.</p></li>
+          <li><a href="#duurzaam">Duurzaam</a><p>Groene daken en regentonnen, samen ingekocht.</p></li>
+          <li><a href="#verkeer">Verkeer</a><p>Trillingen door treinen, de schoolzone en deelauto's.</p></li>
+          <li><a href="#aed">AED</a><p>Twee AED's in de buurt en een reanimatiecursus.</p></li>
+          <li><a href="#bestuur">Buurtbericht</a><p>Het buurtbericht en de verslagen van de ledenvergadering.</p></li>
+        </ul>
+      </div>
+      <figure class="foto">
+        <img src="img/speeltuin.jpg" alt="Speeltoestel met glijbaan en klimnet op een grasveld onder hoge bomen" width="1400" height="933" loading="lazy">
+        <figcaption>De speeltuin bij het Ireneplein.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="sectie">
+    <div class="wrap">
+      <aside class="callout">
+        <h2>Netwerk BunnikSamen</h2>
+        <p>BunnikSamen is een samenwerking van vrijwilligers-, zorg- en welzijnsorganisaties in Bunnik. Samen zorgen ze dat iedereen kan meedoen, ook inwoners die het moeilijker hebben.</p>
+        <a class="pijllink" href="https://www.bunniksamen.nl/">Naar bunniksamen.nl</a>
+      </aside>
+    </div>
+  </section>
+</div>
+
+<!-- ============ NIEUWS ============ -->
+<div data-view="nieuws" hidden>
+  <section class="paginakop">
+    <div class="wrap">
+      <h1>Nieuws</h1>
+      <p class="intro">Nieuws van het bestuur en de werkgroepen. Het nieuwste staat bovenaan.</p>
+    </div>
+  </section>
+  <section class="sectie-laatst">
+    <div class="wrap">
+      <div class="paneel paneel-room">
+        <div class="berichten" id="berichten-alle"></div>
+        <button type="button" class="knop knop-rand meer-knop" id="meer-berichten" hidden>Oudere berichten</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ============ AGENDA ============ -->
+<div data-view="agenda" hidden>
+  <section class="paginakop">
+    <div class="wrap">
+      <h1>Agenda</h1>
+      <p class="intro">Alle activiteiten van de vereniging en de Groengroep op een rij.</p>
+    </div>
+  </section>
+  <section class="sectie-laatst">
+    <div class="wrap">
+      <div class="paneel paneel-room">
+        <ul class="agenda" id="agenda-alle"></ul>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ============ LID WORDEN ============ -->
+<div data-view="lid-worden" hidden>
+  <section class="paginakop">
+    <div class="wrap">
+      <h1>Lid worden</h1>
+      <p class="intro">Lid worden kost €12,50 per jaar. Met je lidmaatschap steun je de activiteiten, het groen in de buurt, de AED's en het werk voor de herinrichting. Aanmelden duurt een paar minuten.</p>
+    </div>
+  </section>
+  <section class="sectie-laatst">
+    <div class="wrap aanmeld-opzet">
+      <div class="paneel paneel-room">
+        <form class="formulier" id="lidformulier" novalidate>
+          <div class="formdeel">
+            <h2 class="formkop">Jouw gegevens</h2>
+            <div class="veld">
+              <label for="f-naam">Voor- en achternaam</label>
+              <input id="f-naam" name="naam" type="text" autocomplete="name" required maxlength="100">
+            </div>
+            <div class="veld">
+              <label for="f-adres">Straat en huisnummer</label>
+              <input id="f-adres" name="adres" type="text" autocomplete="street-address" required maxlength="120">
+            </div>
+            <div class="rij">
+              <div class="veld smal">
+                <label for="f-postcode">Postcode</label>
+                <input id="f-postcode" name="postcode" type="text" autocomplete="postal-code" required maxlength="7" pattern="[1-9][0-9]{3} ?[A-Za-z]{2}" title="Bijvoorbeeld 3981 AB" placeholder="3981 AB">
+              </div>
+              <div class="veld">
+                <label for="f-woonplaats">Woonplaats</label>
+                <input id="f-woonplaats" name="woonplaats" type="text" autocomplete="address-level2" required maxlength="60" value="Bunnik">
+              </div>
+            </div>
+            <div class="rij">
+              <div class="veld">
+                <label for="f-email">E-mailadres</label>
+                <input id="f-email" name="email" type="email" autocomplete="email" required maxlength="254" aria-describedby="f-email-uitleg">
+                <p class="hint" id="f-email-uitleg">Hier sturen we de bevestiging naartoe.</p>
+              </div>
+              <div class="veld">
+                <label for="f-telefoon">Telefoonnummer <span class="optioneel">(hoeft niet)</span></label>
+                <input id="f-telefoon" name="telefoon" type="tel" autocomplete="tel" maxlength="20">
+              </div>
+            </div>
+            <div class="veld">
+              <span class="label" id="f-jaar-label">Lid vanaf</span>
+              <div class="keuzes" id="f-jaar" role="radiogroup" aria-labelledby="f-jaar-label"></div>
+            </div>
+          </div>
+
+          <div class="formdeel">
+            <h2 class="formkop">Doe ook mee <span class="optioneel">(hoeft niet)</span></h2>
+            <label class="vink"><input type="checkbox" name="ketel" value="ja"><span>Met het collectieve onderhoud van de cv-ketel door Installatiebedrijf Heuvelland</span></label>
+          </div>
+
+          <div class="formdeel">
+            <h2 class="formkop">Betaling</h2>
+            <p>De contributie gaat één keer per jaar automatisch van je rekening.</p>
+            <div class="veld">
+              <label for="f-iban">Rekeningnummer (IBAN)</label>
+              <input id="f-iban" name="iban" type="text" required maxlength="42" autocomplete="off" autocapitalize="characters" spellcheck="false">
+            </div>
+            <div class="veld">
+              <label for="f-rekeninghouder">Naam van de rekeninghouder <span class="optioneel">(alleen als dat iemand anders is)</span></label>
+              <input id="f-rekeninghouder" name="rekeninghouder" type="text" maxlength="100" autocomplete="off">
+            </div>
+            <label class="vink"><input type="checkbox" name="machtiging" value="ja" required><span>Ik geef Belangenvereniging De Oranjebuurt e.o. toestemming om de jaarlijkse contributie (nu €12,50) automatisch van deze rekening af te schrijven, en mijn bank om dat bedrag af te schrijven. Ben ik het niet eens met een afschrijving, dan kan ik die binnen 8 weken via mijn bank laten terugboeken.</span></label>
+          </div>
+
+          <div class="vangnet" aria-hidden="true">
+            <label for="f-vangnet">Laat dit veld leeg</label>
+            <input id="f-vangnet" name="vangnet" type="text" tabindex="-1" autocomplete="off">
+          </div>
+
+          <div class="versturen">
+            <button class="knop knop-oranje" type="submit">Word lid</button>
+            <p class="hint">We gebruiken je gegevens alleen voor de ledenadministratie en de contributie. Doe je mee met een collectieve regeling, dan geven we je naam en adres door aan dat bedrijf.</p>
+          </div>
+          <p class="aanmeld-melding" id="aanmeld-melding" role="status"></p>
+        </form>
+
+        <div class="bedankt" id="aanmeld-bedankt" tabindex="-1" hidden>
+          <h2>Bedankt, <span id="bedankt-naam"></span>!</h2>
+          <p>Je aanmelding is binnen. We sturen een bevestiging naar <strong id="bedankt-mail"></strong>. Zie je die niet? Kijk dan ook even bij je ongewenste mail.</p>
+          <a class="knop knop-oranje" href="#agenda">Bekijk de agenda</a>
+        </div>
+      </div>
+
+      <aside class="zijkant">
+        <div class="kaart kaart-zon">
+          <h3>Zo gaat het</h3>
+          <ol>
+            <li>Je vult het formulier in.</li>
+            <li>Je krijgt meteen een bevestiging per mail.</li>
+            <li>De penningmeester zet je op de ledenlijst.</li>
+            <li>De contributie gaat één keer per jaar automatisch van je rekening.</li>
+          </ol>
+        </div>
+        <div class="kaart kaart-navy">
+          <h3>Voordeel voor leden</h3>
+          <p>Leden kunnen meedoen met het collectieve onderhoud van de cv-ketel door <a href="https://www.installatiebedrijfheuvelland.nl/">Installatiebedrijf Heuvelland</a> uit Rhenen. Het bedrijf krijgt elk jaar een lijst van de leden die meedoen; daarna maak je zelf een afspraak.</p>
+        </div>
+        <div class="kaart kaart-navy">
+          <h3>Liever op papier?</h3>
+          <p>Download het <a href="aanmeldformulier.pdf">aanmeldformulier</a> (pdf). Mail een scan of foto naar <a href="mailto:oranjebuurt.penningmeester@gmail.com">oranjebuurt.penningmeester<wbr>@gmail.com</a>, of doe het in de brievenbus aan de Prins Bernhardstraat 35.</p>
+        </div>
+      </aside>
+    </div>
+  </section>
+</div>
+
+<!-- ============ HERINRICHTING ============ -->
+<div data-view="herinrichting" hidden>
+  <section class="paginakop">
+    <div class="wrap">
+      <h1>Herinrichting</h1>
+      <p class="intro">De gemeente Bunnik vervangt de riolering in de Oranjebuurt en richt de buurt daarbij opnieuw in. Hier lees je hoe het ervoor staat en hoe bewoners meepraten.</p>
+    </div>
+  </section>
+  <section class="sectie-laatst">
+    <div class="wrap">
+      <div class="paneel paneel-room artikel">
+        <div class="tekst">
+          <figure class="foto">
+            <img src="img/rijnzichtlaan.jpg" alt="De Rijnzichtlaan met containers, hekken en een bord dat aangeeft welke huisnummers bereikbaar zijn" width="915" height="686" loading="lazy">
+            <figcaption>Werk aan de Rijnzichtlaan.</figcaption>
+          </figure>
+          <h2>Laatste nieuws: april 2026</h2>
+          <p>In april 2026 hield de gemeente meerdere bewonersavonden. Het ontwerp, de presentatie en meer informatie staan op de <a href="https://www.bunnik.nl/de-gemeente-in-ontwikkeling/oranjebuurt">Oranjebuurt-pagina van de gemeente</a>.</p>
+          <h2>Enquête onder bewoners</h2>
+          <p>Een groep bewoners hield in augustus en september een enquête over de plannen. Op hun verzoek delen we de uitkomsten met de hele buurt, want de herinrichting raakt iedereen.</p>
+          <ul>
+            <li><a href="gallery/Oranjebuurt%20herinrichting%20samengevat%20infographic.pdf">Samenvatting (infographic, pdf)</a></li>
+            <li><a href="gallery/Oranjebuurt%20herinrichting%20%20eindanalyse.pdf">Eindanalyse (pdf)</a></li>
+          </ul>
+          <h2>Eerder</h2>
+          <ul>
+            <li>2022: het project lag stil, omdat de herinrichting van de Engboogerd vertraging had en duurder uitviel. Het bestuur en de werkgroep vroegen de gemeente om betere communicatie.</li>
+            <li>4 oktober 2021: de gemeente liet het voorlopige schetsontwerp zien in de Barbarakerk.</li>
+            <li>Januari 2021: de gemeente vroeg bewoners in een enquête naar hun wensen.</li>
+            <li>Maart 2020: Stedin begon met het vervangen van het gasnet in de buurt.</li>
+          </ul>
+        </div>
+        <aside class="zijkant">
+          <div class="kaart kaart-donker">
+            <h3>Werkgroep Herinrichting</h3>
+            <p>De werkgroep praat namens de bewoners mee over de nieuwe inrichting van straten, stoepen, parkeren en groen.</p>
+            <p>In de werkgroep zitten onder anderen Joris van Berkel (secretaris), Maarten Dorst en Michiel Nieuwenhuis.</p>
+            <p><a href="mailto:werkgroepherinrichting@gmail.com">werkgroepherinrichting<wbr>@gmail.com</a></p>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ============ GROEN ============ -->
+<div data-view="groen" hidden>
+  <section class="paginakop">
+    <div class="wrap">
+      <h1>Groen</h1>
+      <p class="intro">De Groengroep houdt de Oranjebuurt groen, met klusmiddagen op het Ireneplein en de buurttuin aan de Emmastraat. Iedereen kan meehelpen.</p>
+    </div>
+  </section>
+  <section class="sectie-laatst">
+    <div class="wrap foto-boven">
+      <figure class="foto">
+        <img src="img/water.jpg" alt="De Kromme Rijn met aan weerszijden bomen in voorjaarsgroen, links een wandelpad langs het water" width="1286" height="410" loading="lazy">
+      </figure>
+    </div>
+    <div class="wrap">
+      <div class="paneel paneel-room artikel">
+        <div class="tekst">
+          <h2>Groen klusmiddagen</h2>
+          <p>In de <a href="#agenda">agenda</a> zie je wanneer de volgende klusmiddag is. Neem gerust je buren, vrienden of kennissen mee: zo leer je elkaar kennen en doe je samen iets goeds voor de buurt.</p>
+          <h2>Buurttuin Emmastraat</h2>
+          <p>Dankzij een bijdrage van Het Witte Kerkje hebben we de Emmatuin opgeknapt: het driehoekige stukje groen op de hoek van de Rijnzichtlaan en de Koningin Emmastraat. De tuin kreeg:</p>
+          <ul>
+            <li>een pad dat de tuin toegankelijk maakt en structuur geeft;</li>
+            <li>een halve boombank: een bankje half rond een boom;</li>
+            <li>inheemse bloemen zonder bestrijdingsmiddelen, voor insecten en vooral wilde bijen.</li>
+          </ul>
+          <p>De planten die er al stonden, zoals margriet, zonnehoed en blauwe druifjes, zijn blijven staan.</p>
+          <figure class="foto foto-tekening">
+            <img src="img/emmatuin-schets.jpg" alt="Getekende plattegrond van de Emmatuin: een slingerend pad, een bankje rond een boom, een bloemenveld, hoge en lage planten en mediterrane kruiden, met links de Rijnzichtlaan" width="1095" height="520" loading="lazy">
+            <figcaption>Schets van de Emmatuin.</figcaption>
+          </figure>
+          <h2>Planten gevraagd</h2>
+          <p>Heb je planten over? De Groengroep zoekt Engels gras, ooievaarsbek (soorten die in de herfst bloeien), zonnehoed, tijm, rozemarijn, salie, lavendel, ezelsoren en herfstaster.</p>
+          <p>Wil je zelf iets planten in de Emmatuin? Overleg dan eerst even met de Groengroep, zodat het in het ontwerp past.</p>
+          <h2>Bijenhotel</h2>
+          <p>Het bijenhotel staat er prachtig bij.</p>
+          <figure class="foto foto-klein">
+            <img src="img/bijenhotel.jpg" alt="Een houten bijenhotel met veel vakjes, met daarvoor rode klaprozen en oranje goudsbloemen" width="433" height="577" loading="lazy">
+            <figcaption>Het bijenhotel, met klaprozen en goudsbloemen ervoor.</figcaption>
+          </figure>
+        </div>
+        <aside class="zijkant">
+          <div class="kaart kaart-donker">
+            <h3>Contact Groengroep</h3>
+            <p>Cerian van Gestel<br>Rijnzichtlaan 22<br><a href="mailto:cerianvg@gmail.com">cerianvg@gmail.com</a></p>
+            <p>De kerngroep bestaat uit Cerian, Marien, Karin en Henk.</p>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ============ DUURZAAM ============ -->
+<div data-view="duurzaam" hidden>
+  <section class="paginakop">
+    <div class="wrap">
+      <h1>Duurzaam</h1>
+      <p class="intro">De Werkgroep Oranjebuurt Duurzaam wil de buurt groener en duurzamer maken. Groene daken en regentonnen houden regenwater vast, gaan hittestress tegen en geven ruimte aan meer planten en dieren.</p>
+    </div>
+  </section>
+  <section class="sectie-laatst">
+    <div class="wrap">
+      <div class="paneel paneel-room artikel">
+        <div class="tekst">
+          <figure class="foto">
+            <img src="img/regenton.jpg" alt="De werkgroep in een tuin bij een regenton, met een gieter en twee kippen" width="830" height="583" loading="lazy">
+            <figcaption>De werkgroep bij een regenton.</figcaption>
+          </figure>
+          <h2>Wat de werkgroep doet</h2>
+          <ul>
+            <li>samen inkopen bij een leverancier;</li>
+            <li>subsidie aanvragen;</li>
+            <li>plaatsingsdagen organiseren.</li>
+          </ul>
+          <p>Kijk ook op de <a href="https://oranjebuurt-duurzaam.buurkracht-online.nl/">projectsite van de werkgroep</a>.</p>
+          <h2>Wat we al deden</h2>
+          <ul>
+            <li>13 juni 2022: ruim 100 bewoners kwamen naar de informatieavond in de Barbaraschool.</li>
+            <li>9 juli 2022: ruim 30 regentonnen geplaatst, met hulp van Elka Bouw en vrijwilligers.</li>
+          </ul>
+          <h2>Document</h2>
+          <p><a href="gallery/fc9edbadfcc2b76fa50c22556a9948ff_am_presentatie_ALV_29-03-22.pdf">Presentatie voor de ledenvergadering van 29 maart 2022</a> (pdf)</p>
+        </div>
+        <aside class="zijkant">
+          <div class="kaart kaart-donker">
+            <h3>Meedoen of meehelpen?</h3>
+            <p>Mail naar <a href="mailto:Oranjebuurt.duurzaam@gmail.com">Oranjebuurt.duurzaam<wbr>@gmail.com</a>.</p>
+            <p>In de werkgroep zitten Michiel Nieuwenhuis, Maarten Dorst, Greetje de Haan, Joris van Berkel en Jenny Houtgraaf.</p>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ============ VERKEER ============ -->
+<div data-view="verkeer" hidden>
+  <section class="paginakop">
+    <div class="wrap">
+      <h1>Verkeer</h1>
+      <p class="intro">Drie verkeersonderwerpen spelen in de Oranjebuurt: trillingen door treinen, de schoolzone op de Rijnzichtlaan en deelauto's.</p>
+    </div>
+  </section>
+  <section class="sectie-laatst">
+    <div class="wrap foto-boven">
+      <figure class="foto">
+        <img src="img/verkeer.jpg" alt="Een weg met een fietspad, twee wandelaars, auto's en een busje, met bomen langs de kant" width="1278" height="369" loading="lazy">
+      </figure>
+    </div>
+    <div class="wrap losse-kaarten">
+      <article class="kaart kaart-navy">
+        <h3>Trillingen door treinverkeer</h3>
+        <p>Veel bewoners voelen trillingen in en rond hun huis, vooral als er goederentreinen langskomen. Het bestuur houdt dit bij.</p>
+        <p>Heb jij er last van? Meld het via <a href="mailto:info@oranjebuurtbunnik.nl">info@oranjebuurtbunnik.nl</a>.</p>
+      </article>
+      <article class="kaart kaart-zon">
+        <h3>Schoolzone Rijnzichtlaan</h3>
+        <p>Aan het begin van de Rijnzichtlaan zitten de Barbaraschool en de kinderopvang van Partou: een kinderdagverblijf en buitenschoolse opvang. Bij de Barbaraschool geldt een schoolzone:</p>
+        <ul>
+          <li>maximaal 15 kilometer per uur;</li>
+          <li>niet parkeren, zodat hulpdiensten er altijd langs kunnen;</li>
+          <li>niet tegen de rijrichting in rijden.</li>
+        </ul>
+        <p>Houd je er altijd aan, ook buiten schooltijd.</p>
+      </article>
+      <article class="kaart kaart-navy">
+        <h3>Deelauto's en deelfietsen</h3>
+        <p>Geen eigen auto nodig? In Bunnik staan deelauto's van <a href="https://mywheels.nl/auto-huren/bunnik">MyWheels</a>.</p>
+        <p>Bij het station en bij het gezondheidscentrum staan auto's van <a href="https://www.greenwheels.nl/auto-huren/bunnik">Greenwheels</a>. Via <a href="https://www.snappcar.nl/auto-huren/bunnik">SnappCar</a> huur je een auto van een buurtgenoot.</p>
+        <p>Op verschillende plekken in Bunnik staan elektrische deelfietsen van <a href="https://www.li.me/nl-nl/vehicles/electric-bike">Lime</a>. Je reserveert ze via de app van Lime.</p>
+      </article>
+    </div>
+  </section>
+</div>
+
+<!-- ============ AED ============ -->
+<div data-view="aed" hidden>
+  <section class="paginakop">
+    <div class="wrap">
+      <h1>AED</h1>
+      <p class="intro">De vereniging heeft twee AED's in de buurt en organiseert reanimatiecursussen. Zo kunnen buren elkaar helpen als iemand onwel wordt.</p>
+    </div>
+  </section>
+  <section class="sectie-laatst">
+    <div class="wrap stapel">
+      <figure class="foto">
+        <img src="img/aed.jpg" alt="Een groen AED-kastje aan een bakstenen muur" width="1278" height="380" loading="lazy">
+        <figcaption>Een van de AED-kastjes in de buurt.</figcaption>
+      </figure>
+      <div class="duo">
+        <article class="kaart kaart-oranje">
+          <h2>Waar hangen ze?</h2>
+          <ol>
+            <li>Op de hoek van de Burgemeester van de Weijerstraat en de Koningin Julianalaan. Je hebt geen code nodig: draai de klep van het kastje open.</li>
+            <li>Aan de buitenkant van de Irenezaal. Hier heb je een code nodig: toets 3981 (de cijfers van de postcode) en sluit af met V.</li>
+          </ol>
+        </article>
+        <article class="kaart kaart-navy">
+          <h2>Iedereen mag hem gebruiken</h2>
+          <p>Alles is beter dan niets doen. De AED vertelt je precies wat je moet doen, werkt automatisch en geeft alleen een schok als dat nodig is.</p>
+        </article>
+      </div>
+      <div class="paneel paneel-room artikel">
+        <div class="tekst">
+          <h2>HartslagNu</h2>
+          <p>Tientallen buurtbewoners hebben een reanimatiediploma en staan ingeschreven bij <a href="https://hartslagnu.nl">HartslagNu</a>. Bij een hartstilstand in de buurt krijgen zij een oproep op hun telefoon; in Bunnik gebeurt dat een paar keer per jaar.</p>
+          <ul>
+            <li>Controleer of de HartslagNu-app aan staat. Hij gaat soms per ongeluk uit.</li>
+            <li>Heb je op je werk een geldig reanimatiediploma gehaald? Dan kun je je ook aanmelden bij HartslagNu.</li>
+            <li>Liever niet reanimeren? Je helpt ook door de AED te halen, of door te reanimeren zonder mond-op-mondbeademing.</li>
+          </ul>
+          <h2>AED-cursus</h2>
+          <p>Op maandag 11 januari 2027 is er een cursus voor beginners en gevorderden. Je leert wat je moet doen als iemand onwel wordt, niet alleen hoe je een AED gebruikt. De eigen bijdrage is €15; opgeven via <a href="mailto:aed.oranjebuurtbunnik@gmail.com">aed.oranjebuurtbunnik<wbr>@gmail.com</a>.</p>
+          <h2>Meer weten?</h2>
+          <p>Kijk op <a href="https://hartslagnu.nl">hartslagnu.nl</a> en <a href="https://www.hartstichting.nl/reanimatie">hartstichting.nl/reanimatie</a>.</p>
+        </div>
+        <aside class="zijkant">
+          <div class="kaart kaart-donker">
+            <h3>AED-coördinator</h3>
+            <p>Leonard Baart de la Faille<br>Koning Willem III-straat 11</p>
+            <p>Laat hem weten hoe HartslagNu werkt bij de AED's in de Oranjebuurt.</p>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ============ BESTUUR EN CONTACT ============ -->
+<div data-view="bestuur" hidden>
+  <section class="paginakop">
+    <div class="wrap">
+      <h1>Bestuur en contact</h1>
+      <p class="intro">Belangenvereniging De Oranjebuurt e.o. is er voor en door de bewoners van de Oranjebuurt in Bunnik.</p>
+    </div>
+  </section>
+  <section class="sectie-laatst">
+    <div class="wrap stapel">
+      <div class="duo">
+        <figure class="foto">
+          <img src="img/bestuur.jpg" alt="Vier lachende mensen aan een vergadertafel, met papieren en een voorzittershamer op tafel" width="605" height="445" loading="lazy">
+          <figcaption>Het bestuur.</figcaption>
+        </figure>
+        <div class="kolom-kaarten">
+          <article class="kaart kaart-navy">
+            <h2>Bestuur</h2>
+            <ul>
+              <li>Merijn Sturkenboom, voorzitter</li>
+              <li>Rutger Marchal, penningmeester</li>
+              <li>Marije van Mastrigt, secretaris</li>
+              <li>Bastiaan van der Valk, bestuurslid</li>
+              <li>Joukje Bijlsma, bestuurslid</li>
+            </ul>
+          </article>
+          <article class="kaart kaart-zon">
+            <h2>Contact</h2>
+            <p>Voor vragen en lidmaatschap: <strong>info@oranjebuurtbunnik.nl</strong></p>
+            <ul>
+              <li>Penningmeester: oranjebuurt.penningmeester<wbr>@gmail.com</li>
+              <li>Herinrichting: werkgroepherinrichting<wbr>@gmail.com</li>
+              <li>Duurzaam: Oranjebuurt.duurzaam<wbr>@gmail.com</li>
+              <li>Groengroep: cerianvg@gmail.com</li>
+              <li>AED-cursus: aed.oranjebuurtbunnik<wbr>@gmail.com</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+      <div class="paneel paneel-room stapel">
+        <h2>Documenten</h2>
+        <div class="duo">
+          <div class="tekst">
+            <h3>Buurtberichten</h3>
+            <ul class="doclijst">
+              <li><a href="gallery/Buurt%20Bericht%20februari%202026%20pdf.pdf">Voorjaar 2026</a></li>
+              <li><a href="gallery/Buurtbericht%20voorjaar%202025%20definitief.pdf">Voorjaar 2025</a></li>
+              <li><a href="gallery/Buurtbericht%20Voorjaar%202024%20def..pdf">Voorjaar 2024</a></li>
+              <li><a href="gallery/Voorjaarsberichten%202023.pdf">Voorjaar 2023</a></li>
+              <li><a href="gallery/9968628ca1ba0804cfbe8e9b7076abed_-Buurtberichten_najaar_2022.pdf">Najaar 2022</a></li>
+              <li><a href="gallery/cf53b53510bfdc1e0193ab2816024572_-Buurtbericht_Voorjaar_2022.pdf">Voorjaar 2022</a></li>
+              <li><a href="gallery/4c3779444185f186e5fcdf9ee0ea0abb_tbericht_Zomer_2021.doc_def.pdf">Extra zomer 2021</a></li>
+              <li><a href="gallery/3c925968301e620aed7544455c64602d_ct-Buurtbericht_najaar_2021.pdf">Najaar 2021</a></li>
+              <li><a href="gallery/9e99249757a2388202a0a0810e177d3d_ct-Buurtbericht_najaar_2020.pdf">Najaar 2020</a></li>
+            </ul>
+          </div>
+          <div class="tekst">
+            <h3>Ledenvergadering en financiën</h3>
+            <ul class="doclijst">
+              <li><a href="gallery/verslag%20ALV%2026%20maart%202025.pdf">Verslag ALV 26 maart 2025</a></li>
+              <li><a href="gallery/Verslag%20ALV%2027%20maart%202024.pdf">Verslag ALV 27 maart 2024</a></li>
+              <li><a href="gallery/verslag%20ALV%20Oranjebuurt%202023.pdf">Verslag ALV 2023</a></li>
+              <li><a href="gallery/Agenda%20ALV%202023.pdf">Agenda ALV 2023</a></li>
+              <li><a href="gallery/ALV%202022.pdf">ALV 2022</a></li>
+              <li><a href="gallery/76cfdc3c6420ee6dc1339d5feec10167_erslag_ALV_Oranjebuurt_2020.pdf">Verslag ALV 2020</a></li>
+              <li><a href="gallery/OBV%20Fin%20verslag%2022-23.pdf">Financieel verslag 2022-2023</a></li>
+              <li><a href="gallery/61162f36dfa67158e770291bfd20fa13_-object-OBV-FinVerslag_2020.pdf">Financieel verslag 2020</a></li>
+              <li><a href="gallery/presentatie%20BunnikSamen.pdf">Presentatie BunnikSamen</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+</main>
+
+<footer class="voet">
+  <div class="wrap">
+    <div class="voet-boven">
+      <div>
+        <h2>Contact</h2>
+        <p>Belangenvereniging De Oranjebuurt e.o., Bunnik</p>
+        <p><a href="mailto:info@oranjebuurtbunnik.nl">info@oranjebuurtbunnik.nl</a></p>
+      </div>
+      <div>
+        <h2>Lid worden</h2>
+        <p>Lid worden kost €12,50 per jaar.</p>
+        <p><a href="#lid-worden">Meld je aan</a></p>
+      </div>
+      <nav class="voet-menu" aria-label="Voettekst">
+        <h2>Op deze site</h2>
+        <ul>
+          <li><a href="#nieuws">Nieuws</a></li>
+          <li><a href="#agenda">Agenda</a></li>
+          <li><a href="#lid-worden">Lid worden</a></li>
+          <li><a href="#herinrichting">Herinrichting</a></li>
+          <li><a href="#groen">Groen</a></li>
+          <li><a href="#duurzaam">Duurzaam</a></li>
+          <li><a href="#verkeer">Verkeer</a></li>
+          <li><a href="#aed">AED</a></li>
+          <li><a href="#bestuur">Bestuur en contact</a></li>
+        </ul>
+      </nav>
+    </div>
+    <p class="voet-klein">© 2026 Belangenvereniging De Oranjebuurt e.o. · Bunnik</p>
+  </div>
+</footer>
+
+<script>
+"use strict";
+
+/* ===== Instellingen =====
+   De links van de gepubliceerde Google-spreadsheets (als CSV) en van het aanmeldscript.
+   Berichten en activiteiten komen uit de spreadsheets; die vul je via de twee Google-formulieren.
+   Laat je een link leeg, dan toont de site de voorbeelden hieronder. */
+var INSTELLINGEN = {
+  berichtenCsv: "https://docs.google.com/spreadsheets/d/e/2PACX-1vSd0uvD0Vj6L4T65bJ25wFOoKXTusd18hpDlkcKPKB3HSqqdJijUxlF_uouMGd6WelcvZtvvaXZIMYT/pub?gid=1204669824&single=true&output=csv",
+  agendaCsv: "https://docs.google.com/spreadsheets/d/e/2PACX-1vTILArZDrw6gnmlSf5CdUByVF4DlY8yNRDuGF7cu67WHsJTBKjZ3U0Jgxi25rezCObY9va8dXpsO7xl/pub?gid=1082518313&single=true&output=csv",
+  aanmeldUrl: "https://script.google.com/macros/s/AKfycbzGMBAm3zc1KIu7CDmcxyp0RrIo7Meqv4PVY3Lz0AIvhED-QQk5AXe9qORCO-TlAgN2/exec"   /* de web-app-link van het aanmeldscript (eindigt op /exec) */
+};
+var MAIL_PENNINGMEESTER = "oranjebuurt.penningmeester@gmail.com";
+
+/* Het buurtfeest is elke twee jaar in september. Dit is een jaar waarin het buurtfeest was: */
+var BUURTFEEST_JAAR = 2026;
+
+var VOORBEELD_BERICHTEN = [
+  { moment: null, onderwerp: "Groen", titel: "Groen klusmiddag op zaterdag 31 oktober", tekst: "Neem gerust je buren, vrienden of kennissen mee. Zo leer je elkaar kennen en doe je samen iets goeds voor de buurt.", link: "" },
+  { moment: null, onderwerp: "Herinrichting", titel: "Uitkomsten van de bewonersenquête", tekst: "Een groep bewoners vroeg de buurt in augustus en september naar de plannen voor de herinrichting. Lees de samenvatting en de eindanalyse.", link: "gallery/Oranjebuurt%20herinrichting%20samengevat%20infographic.pdf" },
+  { moment: null, onderwerp: "Buurtbericht", titel: "Het buurtbericht van voorjaar 2026 is uit", tekst: "Lees het nieuwste buurtbericht, met nieuws en plannen uit de buurt.", link: "gallery/Buurt%20Bericht%20februari%202026%20pdf.pdf" }
+];
+
+var VASTE_AGENDA = [
+  { datum: "2026-10-31", titel: "Groen klusmiddag", info: "Neem gerust je buren mee.", tijd: "", plaats: "" },
+  { datum: "2027-01-11", titel: "AED-cursus", info: "Voor beginners en gevorderden. Eigen bijdrage €15, opgeven via aed.oranjebuurtbunnik@gmail.com.", tijd: "", plaats: "" }
+];
+
+/* ===== Gegevens lezen ===== */
+function parseCsv(tekst) {
+  var rijen = [], rij = [], veld = "", tussenAanhalingstekens = false;
+  for (var i = 0; i < tekst.length; i++) {
+    var c = tekst[i];
+    if (tussenAanhalingstekens) {
+      if (c === '"') {
+        if (tekst[i + 1] === '"') { veld += '"'; i++; }
+        else { tussenAanhalingstekens = false; }
+      } else { veld += c; }
+    } else if (c === '"') { tussenAanhalingstekens = true; }
+    else if (c === ",") { rij.push(veld); veld = ""; }
+    else if (c === "\n" || c === "\r") {
+      if (c === "\r" && tekst[i + 1] === "\n") { i++; }
+      rij.push(veld); rijen.push(rij); rij = []; veld = "";
+    } else { veld += c; }
+  }
+  if (veld !== "" || rij.length) { rij.push(veld); rijen.push(rij); }
+  return rijen.filter(function (r) { return r.some(function (v) { return String(v).trim() !== ""; }); });
+}
+
+function leesMoment(waarde) {
+  var s = String(waarde || "").trim();
+  var m, tijd;
+  var deelTijd = function (rest) {
+    var t = String(rest || "").match(/(\d{1,2}):(\d{2})(?::(\d{2}))?/);
+    return t ? [Number(t[1]), Number(t[2]), Number(t[3] || 0)] : [0, 0, 0];
+  };
+  if ((m = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})(.*)$/))) {
+    tijd = deelTijd(m[4]);
+    return maakDatum(Number(m[1]), Number(m[2]), Number(m[3]), tijd);
+  }
+  if ((m = s.match(/^(\d{1,2})-(\d{1,2})-(\d{4})(.*)$/))) {
+    tijd = deelTijd(m[4]);
+    return maakDatum(Number(m[3]), Number(m[2]), Number(m[1]), tijd);
+  }
+  if ((m = s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})(.*)$/))) {
+    tijd = deelTijd(m[4]);
+    return maakDatum(Number(m[3]), Number(m[1]), Number(m[2]), tijd);
+  }
+  return null;
+}
+
+function maakDatum(jaar, maand, dag, tijd) {
+  var d = new Date(jaar, maand - 1, dag, tijd[0], tijd[1], tijd[2]);
+  if (d.getFullYear() !== jaar || d.getMonth() !== maand - 1 || d.getDate() !== dag) { return null; }
+  return d;
+}
+
+function zoekKolom(koppen, test) {
+  for (var i = 0; i < koppen.length; i++) { if (test(koppen[i])) { return i; } }
+  return -1;
+}
+
+function waardeUit(rij, index) {
+  return index >= 0 && index < rij.length ? String(rij[index]).trim() : "";
+}
+
+function naarBerichten(rijen) {
+  if (!rijen.length) { return []; }
+  var k = rijen[0].map(function (x) { return String(x).trim().toLowerCase(); });
+  var iMoment = zoekKolom(k, function (x) { return x.indexOf("tijdstempel") > -1 || x.indexOf("timestamp") > -1; });
+  var iTitel = zoekKolom(k, function (x) { return x.indexOf("titel") > -1; });
+  var iOnderwerp = zoekKolom(k, function (x) { return x.indexOf("onderwerp") > -1 || x.indexOf("categorie") > -1; });
+  var iTekst = zoekKolom(k, function (x) { return (x.indexOf("bericht") > -1 || x.indexOf("tekst") > -1) && x.indexOf("titel") === -1; });
+  var iLink = zoekKolom(k, function (x) { return x.indexOf("link") > -1 || x.indexOf("url") > -1; });
+  var lijst = rijen.slice(1).map(function (r) {
+    return {
+      moment: leesMoment(waardeUit(r, iMoment)),
+      onderwerp: waardeUit(r, iOnderwerp),
+      titel: waardeUit(r, iTitel),
+      tekst: waardeUit(r, iTekst),
+      link: waardeUit(r, iLink)
+    };
+  }).filter(function (b) { return b.titel || b.tekst; });
+  lijst.sort(function (a, b) { return (b.moment ? b.moment.getTime() : 0) - (a.moment ? a.moment.getTime() : 0); });
+  return lijst;
+}
+
+function naarAgenda(rijen) {
+  if (!rijen.length) { return []; }
+  var k = rijen[0].map(function (x) { return String(x).trim().toLowerCase(); });
+  var iDatum = zoekKolom(k, function (x) { return x.indexOf("datum") > -1 || x === "date"; });
+  var iWat = zoekKolom(k, function (x) { return x.indexOf("activiteit") > -1 || x.indexOf("titel") > -1 || x === "wat"; });
+  var iInfo = zoekKolom(k, function (x) { return x.indexOf("toelichting") > -1 || x.indexOf("omschrijving") > -1 || x.indexOf("beschrijving") > -1; });
+  var iTijd = zoekKolom(k, function (x) { return (x.indexOf("tijd") > -1 || x.indexOf("hoe laat") > -1) && x.indexOf("tijdstempel") === -1; });
+  var iPlaats = zoekKolom(k, function (x) { return x.indexOf("waar") > -1 || x.indexOf("locatie") > -1 || x.indexOf("plaats") > -1; });
+  return rijen.slice(1).map(function (r) {
+    return { datum: waardeUit(r, iDatum), titel: waardeUit(r, iWat), info: waardeUit(r, iInfo), tijd: waardeUit(r, iTijd), plaats: waardeUit(r, iPlaats) };
+  }).filter(function (a) { return a.titel && leesMoment(a.datum); });
+}
+
+function komende(agenda, vandaag) {
+  var start = new Date(vandaag.getFullYear(), vandaag.getMonth(), vandaag.getDate());
+  return agenda.map(function (a) {
+    return { datum: leesMoment(a.datum), titel: a.titel, info: a.info || "", tijd: a.tijd || "", plaats: a.plaats || "" };
+  }).filter(function (a) { return a.datum && a.datum >= start; })
+    .sort(function (a, b) { return a.datum - b.datum; });
+}
+
+function korteTijd(tijd) {
+  var t = String(tijd || "").match(/^(\d{1,2}):(\d{2})/);
+  return t ? t[1] + ":" + t[2] : String(tijd || "").trim();
+}
+
+function veiligeLink(url) {
+  var s = String(url || "").trim();
+  return /^https?:\/\//i.test(s) ? s : "";
+}
+
+/* ===== Tonen ===== */
+var NL_DAG = new Intl.DateTimeFormat("nl-NL", { weekday: "long", day: "numeric", month: "long" });
+var NL_LANG = new Intl.DateTimeFormat("nl-NL", { day: "numeric", month: "long", year: "numeric" });
+var NL_MAAND = new Intl.DateTimeFormat("nl-NL", { month: "short" });
+
+function el(tag, klasse, tekst) {
+  var e = document.createElement(tag);
+  if (klasse) { e.className = klasse; }
+  if (tekst !== undefined) { e.textContent = tekst; }
+  return e;
+}
+
+function pijl() {
+  var s = el("span", "", " →");
+  s.setAttribute("aria-hidden", "true");
+  return s;
+}
+
+function maakBericht(b) {
+  var kaart = el("article", "bericht");
+  var meta = el("div", "bericht-meta");
+  if (b.onderwerp) { meta.appendChild(el("span", "bericht-onderwerp", b.onderwerp)); }
+  if (b.moment) {
+    var t = el("time", "bericht-datum", NL_LANG.format(b.moment));
+    t.dateTime = b.moment.getFullYear() + "-" + String(b.moment.getMonth() + 1).padStart(2, "0") + "-" + String(b.moment.getDate()).padStart(2, "0");
+    meta.appendChild(t);
+  }
+  if (meta.childNodes.length) { kaart.appendChild(meta); }
+  if (b.titel) { kaart.appendChild(el("h3", "", b.titel)); }
+  if (b.tekst) { kaart.appendChild(el("p", "bericht-tekst", b.tekst)); }
+  var link = veiligeLink(b.link);
+  if (link) {
+    var a = el("a", "pijllink", "Lees meer");
+    a.href = link;
+    a.appendChild(pijl());
+    kaart.appendChild(a);
+  }
+  return kaart;
+}
+
+var BERICHTEN_PER_KEER = 10;
+
+function toonBerichten(lijst) {
+  var home = document.getElementById("berichten-home");
+  var alle = document.getElementById("berichten-alle");
+  var knop = document.getElementById("meer-berichten");
+  [home, alle].forEach(function (plek) {
+    if (!plek) { return; }
+    plek.textContent = "";
+    if (!lijst.length) { plek.appendChild(el("p", "melding", "Er zijn nog geen berichten.")); }
+  });
+  if (knop) { knop.hidden = true; }
+  if (!lijst.length) { return; }
+  if (home) { lijst.slice(0, 3).forEach(function (b) { home.appendChild(maakBericht(b)); }); }
+  if (!alle) { return; }
+  /* Op de pagina Nieuws eerst 10 berichten; met de knop telkens 10 oudere erbij */
+  var getoond = 0;
+  function toonVolgende() {
+    var eerste = null;
+    lijst.slice(getoond, getoond + BERICHTEN_PER_KEER).forEach(function (b) {
+      var kaart = maakBericht(b);
+      if (!eerste) { eerste = kaart; }
+      alle.appendChild(kaart);
+    });
+    getoond = Math.min(lijst.length, getoond + BERICHTEN_PER_KEER);
+    if (knop) { knop.hidden = getoond >= lijst.length; }
+    return eerste;
+  }
+  toonVolgende();
+  if (knop) {
+    knop.onclick = function () {
+      var eerste = toonVolgende();
+      if (eerste) { eerste.setAttribute("tabindex", "-1"); eerste.focus({ preventScroll: true }); }
+    };
+  }
+}
+
+function maakAgendaRegel(a) {
+  var li = el("li");
+  var rond = el("span", "datumrond");
+  rond.appendChild(el("span", "datumrond-dag", String(a.datum.getDate())));
+  rond.appendChild(el("span", "datumrond-maand", NL_MAAND.format(a.datum).replace(".", "")));
+  var tekst = el("span", "agenda-tekst");
+  tekst.appendChild(el("span", "agenda-titel", a.titel));
+  var info = [NL_DAG.format(a.datum)];
+  if (a.tijd) { info.push(korteTijd(a.tijd)); }
+  if (a.plaats) { info.push(a.plaats); }
+  tekst.appendChild(el("span", "agenda-info", info.join(" · ")));
+  if (a.info) { tekst.appendChild(el("span", "agenda-toelichting", a.info)); }
+  li.appendChild(rond);
+  li.appendChild(tekst);
+  return li;
+}
+
+function toonAgenda(agenda) {
+  var lijst = komende(agenda, new Date());
+  [["agenda-home", 3], ["agenda-alle", 100]].forEach(function (paar) {
+    var plek = document.getElementById(paar[0]);
+    if (!plek) { return; }
+    plek.textContent = "";
+    if (!lijst.length) {
+      var leeg = el("li");
+      leeg.appendChild(el("span", "agenda-toelichting", "Er staan nog geen nieuwe activiteiten gepland. Kijk binnenkort nog eens."));
+      plek.appendChild(leeg);
+      return;
+    }
+    lijst.slice(0, paar[1]).forEach(function (a) { plek.appendChild(maakAgendaRegel(a)); });
+  });
+  var volgende = document.getElementById("volgende");
+  if (volgende) {
+    if (lijst.length) {
+      volgende.textContent = "Volgende activiteit: " + NL_DAG.format(lijst[0].datum) + " · " + lijst[0].titel;
+      volgende.hidden = false;
+    } else {
+      volgende.hidden = true;
+    }
+  }
+}
+
+function toonFout(ids, tekst) {
+  ids.forEach(function (id) {
+    var plek = document.getElementById(id);
+    if (!plek) { return; }
+    plek.textContent = "";
+    if (plek.tagName === "UL") {
+      var regel = el("li");
+      regel.appendChild(el("span", "melding", tekst));
+      plek.appendChild(regel);
+    } else {
+      plek.appendChild(el("p", "melding", tekst));
+    }
+  });
+}
+
+function laadCsv(url) {
+  return fetch(url, { cache: "no-store" }).then(function (antwoord) {
+    if (!antwoord.ok) { throw new Error("HTTP " + antwoord.status); }
+    return antwoord.text();
+  }).then(parseCsv);
+}
+
+/* ===== Buurtfeest: jaartallen bijwerken ===== */
+function buurtfeestJaren(vandaag) {
+  /* het laatste jaar waarvan september helemaal voorbij is */
+  var voorbij = vandaag.getMonth() > 8 ? vandaag.getFullYear() : vandaag.getFullYear() - 1;
+  var laatste = BUURTFEEST_JAAR + 2 * Math.floor((voorbij - BUURTFEEST_JAAR) / 2);
+  return { laatste: laatste, volgende: laatste + 2 };
+}
+
+function toonBuurtfeest(vandaag) {
+  var jaren = buurtfeestJaren(vandaag);
+  var laatste = document.getElementById("feest-laatste");
+  var volgende = document.getElementById("feest-volgende");
+  if (laatste) { laatste.textContent = String(jaren.laatste); }
+  if (volgende) { volgende.textContent = String(jaren.volgende); }
+}
+
+/* ===== Aanmelden als lid ===== */
+function normaliseerIban(waarde) {
+  return String(waarde || "").replace(/\s+/g, "").toUpperCase();
+}
+
+function geldigeIban(iban) {
+  if (!/^[A-Z]{2}[0-9]{2}[A-Z0-9]{10,30}$/.test(iban)) { return false; }
+  var cijfers = (iban.slice(4) + iban.slice(0, 4)).replace(/[A-Z]/g, function (letter) { return String(letter.charCodeAt(0) - 55); });
+  var rest = 0;
+  for (var i = 0; i < cijfers.length; i++) { rest = (rest * 10 + Number(cijfers[i])) % 97; }
+  return rest === 1;
+}
+
+function standaardJaar(vandaag) {
+  return vandaag.getMonth() >= 9 ? vandaag.getFullYear() + 1 : vandaag.getFullYear();
+}
+
+function verzamelVelden(form) {
+  var gegevens = new URLSearchParams();
+  Array.prototype.forEach.call(form.elements, function (veld) {
+    if (!veld.name || veld.disabled) { return; }
+    if ((veld.type === "checkbox" || veld.type === "radio") && !veld.checked) { return; }
+    gegevens.append(veld.name, veld.value);
+  });
+  if (gegevens.has("iban")) { gegevens.set("iban", normaliseerIban(gegevens.get("iban"))); }
+  return gegevens;
+}
+
+function toonAanmeldMelding(tekst, metMailadres) {
+  var melding = document.getElementById("aanmeld-melding");
+  melding.textContent = "";
+  if (!tekst) { return; }
+  melding.appendChild(document.createTextNode(tekst));
+  if (metMailadres) {
+    var a = el("a", "", MAIL_PENNINGMEESTER);
+    a.href = "mailto:" + MAIL_PENNINGMEESTER;
+    melding.appendChild(document.createTextNode(" "));
+    melding.appendChild(a);
+    melding.appendChild(document.createTextNode("."));
+  }
+}
+
+function toonBedankt(form, naam, email) {
+  var bedankt = document.getElementById("aanmeld-bedankt");
+  document.getElementById("bedankt-naam").textContent = String(naam || "").split(" ")[0];
+  document.getElementById("bedankt-mail").textContent = email || "";
+  form.hidden = true;
+  bedankt.hidden = false;
+  bedankt.focus();
+}
+
+function verstuurAanmelding(form) {
+  var gegevens = verzamelVelden(form);
+  if (!INSTELLINGEN.aanmeldUrl) {
+    toonAanmeldMelding("Dit is nog een voorbeeld: er is niets verstuurd. Zodra het formulier gekoppeld is, krijgt de penningmeester automatisch een mail met de gegevens en het nieuwe lid een bevestiging.");
+    return;
+  }
+  var knop = form.querySelector("button[type=submit]");
+  var knopTekst = knop.textContent;
+  var herstel = function () { knop.disabled = false; knop.textContent = knopTekst; };
+  knop.disabled = true;
+  knop.textContent = "Bezig met versturen…";
+  toonAanmeldMelding("");
+  fetch(INSTELLINGEN.aanmeldUrl, { method: "POST", body: gegevens })
+    .then(function (antwoord) {
+      if (!antwoord.ok) { throw new Error("HTTP " + antwoord.status); }
+      return antwoord.json();
+    })
+    .then(function (uitkomst) {
+      if (uitkomst && uitkomst.ok) { toonBedankt(form, gegevens.get("naam"), gegevens.get("email")); return; }
+      herstel();
+      toonAanmeldMelding((uitkomst && uitkomst.fout) || "Er ging iets mis. Probeer het later nog eens.");
+    })
+    .catch(function () {
+      herstel();
+      toonAanmeldMelding("Versturen is niet gelukt. Probeer het later nog eens, of mail je aanmelding naar", true);
+    });
+}
+
+function startAanmelden() {
+  var form = document.getElementById("lidformulier");
+  if (!form) { return; }
+  var vandaag = new Date();
+  var keuzes = document.getElementById("f-jaar");
+  var ditJaar = vandaag.getFullYear();
+  /* Tot oktober word je lid vanaf 1 januari van dit jaar; vanaf oktober kies je dit jaar of volgend jaar */
+  if (vandaag.getMonth() < 9) {
+    keuzes.removeAttribute("role");
+    var vast = document.createElement("input");
+    vast.type = "hidden";
+    vast.name = "lidVanaf";
+    vast.value = String(ditJaar);
+    keuzes.appendChild(vast);
+    keuzes.appendChild(el("span", "vast-jaar", "1 januari " + ditJaar));
+  } else {
+    [ditJaar, ditJaar + 1].forEach(function (jaar) {
+      var label = el("label", "keuze");
+      var input = document.createElement("input");
+      input.type = "radio";
+      input.name = "lidVanaf";
+      input.value = String(jaar);
+      input.required = true;
+      input.checked = jaar === standaardJaar(vandaag);
+      label.appendChild(input);
+      label.appendChild(el("span", "", "1 januari " + jaar));
+      keuzes.appendChild(label);
+    });
+  }
+  var iban = form.elements.namedItem("iban");
+  iban.addEventListener("input", function () { iban.setCustomValidity(""); });
+  form.addEventListener("submit", function (gebeurtenis) {
+    gebeurtenis.preventDefault();
+    Array.prototype.forEach.call(form.querySelectorAll("input[type=text], input[type=email], input[type=tel]"), function (veld) {
+      veld.value = veld.value.trim();
+    });
+    var waarde = normaliseerIban(iban.value);
+    iban.setCustomValidity(waarde && !geldigeIban(waarde) ? "Dit rekeningnummer klopt niet. Kijk het nog even na." : "");
+    if (!form.checkValidity()) { form.reportValidity(); return; }
+    verstuurAanmelding(form);
+  });
+}
+
+/* ===== Pagina's wisselen ===== */
+var PAGINAS = {
+  home: "Home", nieuws: "Nieuws", agenda: "Agenda", "lid-worden": "Lid worden", herinrichting: "Herinrichting",
+  groen: "Groen", duurzaam: "Duurzaam", verkeer: "Verkeer", aed: "AED", bestuur: "Bestuur en contact"
+};
+
+function sluitMenu() {
+  var menu = document.getElementById("hoofdmenu");
+  var knop = document.getElementById("menuknop");
+  if (menu) { menu.classList.remove("open"); }
+  if (knop) { knop.setAttribute("aria-expanded", "false"); }
+}
+
+function toonPagina(eersteKeer) {
+  var gevraagd = (location.hash || "").replace(/^#/, "");
+  var naam = Object.prototype.hasOwnProperty.call(PAGINAS, gevraagd) ? gevraagd : "home";
+  document.querySelectorAll("[data-view]").forEach(function (v) { v.hidden = v.getAttribute("data-view") !== naam; });
+  document.querySelectorAll(".hoofdmenu a, .voet-menu a").forEach(function (a) {
+    if (a.getAttribute("href") === "#" + naam) { a.setAttribute("aria-current", "page"); }
+    else { a.removeAttribute("aria-current"); }
+  });
+  document.title = naam === "home" ? "Belangenvereniging De Oranjebuurt" : PAGINAS[naam] + " · Belangenvereniging De Oranjebuurt";
+  sluitMenu();
+  if (!eersteKeer) {
+    window.scrollTo(0, 0);
+    var hoofd = document.getElementById("inhoud");
+    if (hoofd) { hoofd.focus({ preventScroll: true }); }
+  }
+}
+
+function start() {
+  var knop = document.getElementById("menuknop");
+  knop.addEventListener("click", function () {
+    var menu = document.getElementById("hoofdmenu");
+    var open = menu.classList.toggle("open");
+    knop.setAttribute("aria-expanded", open ? "true" : "false");
+  });
+  document.getElementById("naar-inhoud").addEventListener("click", function () {
+    document.getElementById("inhoud").focus();
+  });
+  window.addEventListener("hashchange", function () { toonPagina(false); });
+  toonPagina(true);
+  startAanmelden();
+  toonBuurtfeest(new Date());
+
+  if (INSTELLINGEN.berichtenCsv) {
+    toonFout(["berichten-home", "berichten-alle"], "Berichten laden…");
+    laadCsv(INSTELLINGEN.berichtenCsv).then(function (rijen) { toonBerichten(naarBerichten(rijen)); })
+      .catch(function () { toonFout(["berichten-home", "berichten-alle"], "De berichten konden niet worden geladen. Probeer het later nog eens."); });
+  } else {
+    toonBerichten(VOORBEELD_BERICHTEN);
+  }
+
+  if (INSTELLINGEN.agendaCsv) {
+    toonFout(["agenda-home", "agenda-alle"], "Agenda laden…");
+    laadCsv(INSTELLINGEN.agendaCsv).then(function (rijen) { toonAgenda(naarAgenda(rijen)); })
+      .catch(function () { toonFout(["agenda-home", "agenda-alle"], "De agenda kon niet worden geladen. Probeer het later nog eens."); });
+  } else {
+    toonAgenda(VASTE_AGENDA);
+  }
+}
+
+if (typeof document !== "undefined" && document.getElementById) { start(); }
+</script>
+</body>
+</html>

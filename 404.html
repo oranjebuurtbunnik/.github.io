@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Belangenvereniging De Oranjebuurt</title>
+<script>
+(function () {
+  var stuk = location.pathname.toLowerCase().replace(/^\/+|\/+$/g, "").split("/")[0].replace(/\.html?$/, "");
+  var paginas = ["nieuws", "agenda", "lid-worden", "herinrichting", "groen", "duurzaam", "verkeer", "aed", "bestuur"];
+  location.replace(paginas.indexOf(stuk) > -1 ? "/#" + stuk : "/");
+})();
+</script>
+</head>
+<body>
+<p>Deze pagina bestaat niet meer. <a href="/">Ga naar de homepagina van De Oranjebuurt</a>.</p>
+</body>
+</html>
